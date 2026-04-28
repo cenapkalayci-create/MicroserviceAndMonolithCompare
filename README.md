@@ -1,54 +1,54 @@
-# MikroTez — Monolit vs Mikroservis Performans Karsilastirmasi
+# MikroTez — Monolit vs Mikroservis Performans Karşılaştırması
 
-5.372.185 kayitlik `DT_TEZ.GecisKayit` tablosu uzerinde **klasik monolitik Web API** ile
-**mikroservis mimarisi**ni (YARP Gateway + 3 servis) ayni veritabanina, ayni endpoint
-sozlesmesi ile baglayip NBomber ile yuk altinda karsilastirir.
+5.372.185 kayıtlık `DT_TEZ.GecisKayit` tablosu üzerinde **klasik monolitik Web API** ile
+**mikroservis mimarisi**ni (YARP Gateway + 3 servis) aynı veritabanına, aynı endpoint
+sözleşmesi ile bağlayıp NBomber ile yük altında karşılaştırır.
 
-Detayli tasarim icin [plan.md](./plan.md).
+Detaylı tasarım için [plan.md](./plan.md).
 
 ## Gereksinimler
 
 - **.NET 10 SDK** (`dotnet --version` -> 10.0.103)
 - **SQL Server Express 2022** (`localhost\SQLEXPRESS`, Windows Authentication)
-- Hazir **`DT_TEZ`** veritabani, **`dbo.GecisKayit`** tablosu (5.372.185 satir)
+- Hazır **`DT_TEZ`** veritabanı, **`dbo.GecisKayit`** tablosu (5.372.185 satır)
 - Windows + PowerShell 5.1+
 
-Tum projelerde `appsettings.json` icindeki baglanti cumlesi:
+Tüm projelerde `appsettings.json` içindeki bağlantı cümlesi:
 ```
 Server=localhost\SQLEXPRESS;Database=DT_TEZ;Trusted_Connection=True;TrustServerCertificate=True;Encrypt=False;
 ```
-Farkli sunucu/instance icin bu satiri 4 dosyada guncelle (Monolith.Api, QueryService, AggregationService, DataSeeder).
+Farklı sunucu/instance için bu satırı 4 dosyada güncelle (Monolith.Api, QueryService, AggregationService, DataSeeder).
 
 ## Veri Modeli — `dbo.GecisKayit`
 
-Tek tablo, 5.372.185 satir. Lookup tablosu yok.
+Tek tablo, 5.372.185 satır. Lookup tablosu yok.
 
-| Kolon | Tip | Aciklama |
+| Kolon | Tip | Açıklama |
 |-------|-----|----------|
-| SiraNo | `int` (PK) | Benzersiz kayit numarasi |
-| PersonelID | `int NULL` | Personel kimligi |
-| TerminalNo | `int NULL` | Kapi / terminal numarasi |
-| Tarih | `datetime NULL` | Gecis tarihi (range query'lerin filtrelendigi kolon) |
-| GecisTip | `varchar(50) NULL` | Gecis tipi (bu veri setinde tamamen NULL) |
-| KayitTar | `datetime NULL` | Kayit olusturma zamani |
+| SiraNo | `int` (PK) | Benzersiz kayıt numarası |
+| PersonelID | `int NULL` | Personel kimliği |
+| TerminalNo | `int NULL` | Kapı / terminal numarası |
+| Tarih | `datetime NULL` | Geçiş tarihi (range query'lerin filtrelendiği kolon) |
+| GecisTip | `varchar(50) NULL` | Geçiş tipi (bu veri setinde tamamen NULL) |
+| KayitTar | `datetime NULL` | Kayıt oluşturma zamanı |
 | Saat | `varchar(10) NULL` | Serbest format saat |
-| CardID | `varchar(50) NULL` | Kart numarasi |
+| CardID | `varchar(50) NULL` | Kart numarası |
 | TcNo | `varchar(50) NULL` | TC Kimlik No |
 
-## Kurulum ve Calistirma
+## Kurulum ve Çalıştırma
 
 ```powershell
-# 1) Tum solution'u build et
+# 1) Tüm solution'u build et
 dotnet build MikroTez.slnx
 
-# 2) GecisKayit dolu. Performans icin indeks + columnstore + UPDATE STATISTICS kur
+# 2) GecisKayit dolu. Performans için indeks + columnstore + UPDATE STATISTICS kur
 ./scripts/seed-data.ps1
 
-# 3a) Monolit API'yi baslat (port 5000)
+# 3a) Monolit API'yi başlat (port 5000)
 ./scripts/run-monolith.ps1
 # -> http://localhost:5000/swagger
 
-# 3b) VEYA 4 mikroservisi paralel baslat (4 ayri pencere acar)
+# 3b) VEYA 4 mikroservisi paralel başlat (4 ayrı pencere açar)
 ./scripts/run-microservices.ps1
 # Gateway -> http://localhost:5100
 
@@ -56,24 +56,24 @@ dotnet build MikroTez.slnx
 ./scripts/run-benchmark.ps1 -Target monolith
 ./scripts/run-benchmark.ps1 -Target microservices
 
-# 5) Iki kosudan sonra yan yana karsilastirma raporu
+# 5) İki koşudan sonra yan yana karşılaştırma raporu
 ./scripts/compare-results.ps1 -Open
 # -> tests/MikroTez.LoadTests/reports/karsilastirma-<tarih>.md  (+ .html)
 ```
 
-> Port haritasi: **monolit = 5000**, **mikroservis Gateway = 5100**, alt servisler 5101/5102/5103.
-> `-Target microservices` koşulurken Gateway yine `localhost:5100`'dur (5000 değil).
+> Port haritası: **monolit = 5000**, **mikroservis Gateway = 5100**, alt servisler 5101/5102/5103.
+> `-Target microservices` koşulurken Gateway yine `localhost:5100`'dür (5000 değil).
 
-> **Ipucu:** Indeks **oncesi ve sonrasi** ayri ayri benchmark alirsan sunuma "5.3M satirda indeks etkisi" gibi ekstra bir boyut eklenir.
+> **İpucu:** İndeks **öncesi ve sonrası** ayrı ayrı benchmark alırsan sunuma "5.3M satırda indeks etkisi" gibi ekstra bir boyut eklenir.
 
 ## Mimari
 
 ```
-Monolit (tek suret, port 5000)
+Monolit (tek süret, port 5000)
   Controllers -> EF Core -> SQL Server
   IMemoryCache (in-proc)
 
-Mikroservis (4 suret):
+Mikroservis (4 süret):
   Gateway (YARP, 5100)
     /api/gecisler/**   -> QueryService       (Dapper, 5101)
     /api/istatistik/** -> AggregationService (Dapper, 5102)
@@ -81,98 +81,98 @@ Mikroservis (4 suret):
   QueryService "son-gecis" endpoint'inde CacheService'i HTTP ile sorar.
 ```
 
-Iki mimari de **ayni DB**'yi kullanir — olcmek istedigimiz iletisim overhead'i, veri bolumlemesi degil.
+İki mimari de **aynı DB**'yi kullanır — ölçmek istediğimiz iletişim overhead'i, veri bölümlenmesi değil.
 
-## Endpoint'ler (her iki mimaride ayni)
+## Endpoint'ler (her iki mimaride aynı)
 
-| Method | Path | Aciklama | Sorgu Tipi |
+| Method | Path | Açıklama | Sorgu Tipi |
 |--------|------|----------|------------|
-| GET | `/api/gecisler/{siraNo}` | Tek kayit | Point lookup |
-| GET | `/api/gecisler/personel/{personelId}?baslangic&bitis&sayfa&boyut` | Personelin gecis gecmisi | Range |
-| GET | `/api/gecisler/terminal/{terminalNo}?baslangic&bitis&sayfa&boyut` | Bir terminalin gecisleri | Range |
+| GET | `/api/gecisler/{siraNo}` | Tek kayıt | Point lookup |
+| GET | `/api/gecisler/personel/{personelId}?baslangic&bitis&sayfa&boyut` | Personelin geçiş geçmişi | Range |
+| GET | `/api/gecisler/terminal/{terminalNo}?baslangic&bitis&sayfa&boyut` | Bir terminalin geçişleri | Range |
 | GET | `/api/gecisler/ara?tcNo&cardId&baslangic&bitis` | TcNo / CardID ile arama | LIKE + range |
-| GET | `/api/gecisler/son-gecis/{personelId}` | Personelin son gecisi | Point (cache adayi) |
-| GET | `/api/istatistik/gunluk?baslangic&bitis` | Gunluk toplam | Aggregation |
-| GET | `/api/istatistik/terminal?baslangic&bitis` | Terminal bazinda toplam | Aggregation + GROUP BY |
+| GET | `/api/gecisler/son-gecis/{personelId}` | Personelin son geçişi | Point (cache adayı) |
+| GET | `/api/istatistik/gunluk?baslangic&bitis` | Günlük toplam | Aggregation |
+| GET | `/api/istatistik/terminal?baslangic&bitis` | Terminal bazında toplam | Aggregation + GROUP BY |
 
-## Proje Yapisi
+## Proje Yapısı
 
 ```
 src/
   Shared/
-    MikroTez.Contracts           # API DTO'lari (paylasimli)
+    MikroTez.Contracts           # API DTO'ları (paylaşımlı)
     MikroTez.Data                # EF DbContext + GecisKayit entity
   Monolith/
-    MikroTez.Monolith.Api        # Port 5000 — tek suret (EF Core + IMemoryCache)
+    MikroTez.Monolith.Api        # Port 5000 — tek süret (EF Core + IMemoryCache)
   Microservices/
     MikroTez.Gateway             # Port 5100 — YARP reverse proxy
     MikroTez.QueryService        # Port 5101 — Dapper
     MikroTez.AggregationService  # Port 5102 — Dapper GROUP BY
     MikroTez.CacheService        # Port 5103 — IMemoryCache KV
 tools/
-  MikroTez.DataSeeder            # Hazir tabloya indeks/columnstore/STATISTICS kurucusu
+  MikroTez.DataSeeder            # Hazır tabloya indeks/columnstore/STATISTICS kurucusu
 tests/
-  MikroTez.LoadTests             # NBomber 5 senaryo (DB'den gercek ID araligi okur)
-scripts/                         # seed / run / benchmark PowerShell yardimcilari
+  MikroTez.LoadTests             # NBomber 5 senaryo (DB'den gerçek ID aralığı okur)
+scripts/                         # seed / run / benchmark PowerShell yardımcıları
 ```
 
-## Karsilastirma Nasil Yapilir (Adim Adim)
+## Karşılaştırma Nasıl Yapılır (Adım Adım)
 
-Amac: ayni yuku once monolit API'ye, sonra mikroservis API'ye atip NBomber raporlarini
-yan yana karsilastirmak. Karsilastirmanin **adil** olmasi icin ayni DB, ayni endpoint
-sozlesmesi, ayni yuk; tek fark mimari.
+Amaç: aynı yükü önce monolit API'ye, sonra mikroservis API'ye atıp NBomber raporlarını
+yan yana karşılaştırmak. Karşılaştırmanın **adil** olması için aynı DB, aynı endpoint
+sözleşmesi, aynı yük; tek fark mimari.
 
-### 0) On hazirlik (tek seferlik) — **MUTLAKA YAP**
+### 0) Ön hazırlık (tek seferlik) — **MUTLAKA YAP**
 
 ```powershell
 # Solution'i build et
 dotnet build MikroTez.slnx -c Release
 
-# *** ZORUNLU *** Indeks + columnstore + UPDATE STATISTICS kur
-# Bu adim atlanirsa benchmark'ta yuzlerce SQL Execution Timeout alirsin.
+# *** ZORUNLU *** İndeks + columnstore + UPDATE STATISTICS kur
+# Bu adım atlanırsa benchmark'ta yüzlerce SQL Execution Timeout alırsın.
 ./scripts/seed-data.ps1
 ```
 
-> **Ipucu:** "Indekssiz vs indeksli" ek bir karsilastirma istersen once indekssiz halde
-> `./scripts/run-benchmark.ps1` calistir, sonra seed-data'yi calistirip tekrarla.
-> Bu ekstra bir eksen olusturur (mimari + indeks); sunumda guclu bir gorsel verir.
+> **İpucu:** "İndekssiz vs indeksli" ek bir karşılaştırma istersen önce indekssiz halde
+> `./scripts/run-benchmark.ps1` çalıştır, sonra seed-data'yı çalıştırıp tekrarla.
+> Bu ekstra bir eksen oluşturur (mimari + indeks); sunumda güçlü bir görsel verir.
 
-> **Indeks dogrulama:** Monolit API ayaga kalktigi anda startup loglarinda
-> `GecisKayit indeksleri tam — yuk testi icin hazir.` mesaji bekleniyor. Onun yerine
-> `indekslerin bir veya birkaci eksik` uyarisi varsa `seed-data.ps1` calistirilmamis demektir.
+> **İndeks doğrulama:** Monolit API ayağa kalktığı anda startup loglarında
+> `GecisKayit indeksleri tam — yük testi için hazır.` mesajı bekleniyor. Onun yerine
+> `indekslerin bir veya birkaçı eksik` uyarısı varsa `seed-data.ps1` çalıştırılmamış demektir.
 
-### 1) Monolit olculmesi
+### 1) Monolit ölçülmesi
 
 ```powershell
-# Yeni pencerede — ve dev tools / tarayici / agir programlari kapat
+# Yeni pencerede — ve dev tools / tarayıcı / ağır programları kapat
 ./scripts/run-monolith.ps1
 ```
 
-API ayakta iken (Swagger: http://localhost:5000/swagger) **baska pencerede** benchmark'i baslat:
+API ayakta iken (Swagger: http://localhost:5000/swagger) **başka pencerede** benchmark'ı başlat:
 
 ```powershell
 ./scripts/run-benchmark.ps1 -Target monolith
 ```
 
-NBomber 5 senaryoyu toplam ~6 dakika boyunca kosar.
-Sonunda otomatik rapor uretir: `tests/MikroTez.LoadTests/reports/monolith-YYYYMMDD-HHMMSS/`
+NBomber 5 senaryoyu toplam ~6 dakika boyunca koşar.
+Sonunda otomatik rapor üretir: `tests/MikroTez.LoadTests/reports/monolith-YYYYMMDD-HHMMSS/`
 
-`report.html` dosyasini taraicida ac; ekran goruntusu al veya P50/P95 degerlerini
-asagidaki sonuc tablosuna yaz.
+`report.html` dosyasını tarayıcıda aç; ekran görüntüsü al veya P50/P95 değerlerini
+aşağıdaki sonuç tablosuna yaz.
 
 Monolit'i durdur (Ctrl+C).
 
-### 2) Mikroservis olculmesi
+### 2) Mikroservis ölçülmesi
 
-**Monolit kapali oldugundan emin ol** (port 5000 bos olmali — yoksa DB ve CPU'yu
-paylasip sonuclari bozarlar). Sonra:
+**Monolit kapalı olduğundan emin ol** (port 5000 boş olmalı — yoksa DB ve CPU'yu
+paylaşıp sonuçları bozarlar). Sonra:
 
 ```powershell
 ./scripts/run-microservices.ps1
 ```
 
-Bu script 4 ayri pencere acar (Cache -> Query -> Aggregation -> Gateway sirasiyla).
-Her dort pencere de "Now listening on" yazdiktan sonra **ayri bir pencerede**:
+Bu script 4 ayrı pencere açar (Cache -> Query -> Aggregation -> Gateway sırasıyla).
+Her dört pencere de "Now listening on" yazdıktan sonra **ayrı bir pencerede**:
 
 ```powershell
 ./scripts/run-benchmark.ps1 -Target microservices
@@ -180,101 +180,101 @@ Her dort pencere de "Now listening on" yazdiktan sonra **ayri bir pencerede**:
 
 Rapor: `tests/MikroTez.LoadTests/reports/microservices-YYYYMMDD-HHMMSS/`
 
-Bittiginde 4 servisin penceresinde de Ctrl+C ile kapat.
+Bittiğinde 4 servisin penceresinde de Ctrl+C ile kapat.
 
-### 3) Raporlari okuma
+### 3) Raporları okuma
 
-Her `report.html` icinde senaryo basina su metrikler var:
+Her `report.html` içinde senaryo başına şu metrikler var:
 
-- **ok** / **failed** — hata olmamali (varsa yorumlamadan once sebebini bul; DB kilit, timeout, vs.)
-- **request/sec** — saniyedeki basarili istek
-- **latency ms**: `min · mean · p50 · p75 · p95 · p99 · max` — **p95 ve p99** asil onemli olanlar
-- **data transfer** — network hacmi (protokol karsilastirmasi icin)
+- **ok** / **failed** — hata olmamalı (varsa yorumlamadan önce sebebini bul; DB kilit, timeout, vs.)
+- **request/sec** — saniyedeki başarılı istek
+- **latency ms**: `min · mean · p50 · p75 · p95 · p99 · max` — **p95 ve p99** asıl önemli olanlar
+- **data transfer** — network hacmi (protokol karşılaştırması için)
 
-Tez/sunum icin **p50** ortalamayi, **p95** ise "tail latency"yi gosterir; ikisini birlikte yorumla.
+Tez/sunum için **p50** ortalamayı, **p95** ise "tail latency"yi gösterir; ikisini birlikte yorumla.
 
-### 4) Otomatik karsilastirma raporu
+### 4) Otomatik karşılaştırma raporu
 
-Iki kosu da bittikten sonra:
+İki koşu da bittikten sonra:
 
 ```powershell
 ./scripts/compare-results.ps1 -Open
 ```
 
 Script:
-- En son `monolith-*` ve `microservices-*` kosularini bulur
-- Her kosunun ucundeki `summary.csv` dosyasini okur
-- Yan yana karsilastirma uretir: `tests/MikroTez.LoadTests/reports/karsilastirma-<timestamp>.md` ve `.html`
-- HTML'de mikroservisin daha hizli oldugu hucreler **yesil**, monolitin daha hizli oldugu hucreler **kirmizi** boyanir
-- `-Open` parametresi HTML'i tarayicida acar
+- En son `monolith-*` ve `microservices-*` koşularını bulur
+- Her koşunun ucundaki `summary.csv` dosyasını okur
+- Yan yana karşılaştırma üretir: `tests/MikroTez.LoadTests/reports/karsilastirma-<timestamp>.md` ve `.html`
+- HTML'de mikroservisin daha hızlı olduğu hücreler **yeşil**, monolitin daha hızlı olduğu hücreler **kırmızı** boyanır
+- `-Open` parametresi HTML'i tarayıcıda açar
 
-`run-benchmark.ps1 -Target both` cagirilirsa bu adim **otomatik** calisir
-(devre disi birakmak icin: `-NoCompare`).
+`run-benchmark.ps1 -Target both` çağrılırsa bu adım **otomatik** çalışır
+(devre dışı bırakmak için: `-NoCompare`).
 
-Manuel okumak istersen ornek cikti (NBomber konsol ozetinden):
+Manuel okumak istersen örnek çıktı (NBomber konsol özetinden):
 
 ```
 Monolith  S1_point_lookup   ok: 11875   rps: 197.9   p50: 8ms    p95: 22ms
 Micro     S1_point_lookup   ok: 11832   rps: 197.2   p50: 13ms   p95: 41ms
 ```
 
-Fark sutunu: P50'de `13 - 8 = +5ms (%62.5)`; P95'te `41 - 22 = +19ms (%86)`.
+Fark sütunu: P50'de `13 - 8 = +5ms (%62.5)`; P95'te `41 - 22 = +19ms (%86)`.
 Yorum: single-instance'ta gateway + HTTP hop'u P95'te ~19ms tail ekliyor.
 
-### 5) Sunumda/raporda isleme
+### 5) Sunumda/raporda işleme
 
-Her senaryo icin 3 slayt onerilir:
-1. **Senaryo aciklamasi** (hangi endpoint, hangi yuk)
-2. **Iki mimariden HTML rapor ekran goruntusu** yan yana
-3. **Yorum**: sayisal fark + sebebi (ornek: "gateway hop'u", "cache'in kaybi", "DB-bound")
+Her senaryo için 3 slayt önerilir:
+1. **Senaryo açıklaması** (hangi endpoint, hangi yük)
+2. **İki mimariden HTML rapor ekran görüntüsü** yan yana
+3. **Yorum**: sayısal fark + sebebi (örnek: "gateway hop'u", "cache'in kaybı", "DB-bound")
 
-### Ipuclari
+### İpuçları
 
-- **Arka plan islerini kapat** (Teams, Docker, derleyiciler). NBomber ve API'ler tek makineyi paylasiyor; dis yuk sonuclari sallar.
-- Ayni senaryo icin **en az 2 kez kos** ve ortalayip yaz — ilk run "warm-up" etkisini tasir.
-- **Saat dilimleri**: LoadTests `DateTime.Now` kullanir; iki run'u birbirine yakin (ayni gun, ayni saat kusagi) yap.
-- **CPU/RAM izleme**: Task Manager / Process Explorer ile API sureclerini izle; mikroservis 4 sureci ayri ayri yer — bu da "dagitik sistem maliyeti" anlatisi icin veri.
-- NBomber raporlari isim cakismasini onlemek icin timestamp alir; her run yeni klasor uretir. Karsilastirma bittiginde iki klasoru yanyana koy.
-- **WSAENOBUFS / "yeterli arabellek alani yok" hatasi**: NBomber HttpClient'i tek instance ve `SocketsHttpHandler` (256 keep-alive baglanti) kullaniyor; bu hata genelde uretmez. Hala alirsan: `netsh int ipv4 show dynamicport tcp` ile ephemeral port araligini kontrol et; gerekirse `netsh int ipv4 set dynamicport tcp start=10000 num=55000` ile genislet (yonetici cmd).
-- **`(localhost:5000)` hatasi mikroservis kosusunda**: Mikroservis Gateway 5000'de DEGIL **5100**'dedir. `run-benchmark.ps1` artik port sagligini kontrol edip yanlis kosuda atlar.
-- **"Yurutme Zaman Asimi Suresi Doldu" / SqlException 258**: Indeksler eksik. `seed-data.ps1`'i calistir. Kontrol icin Monolith.Api startup logunda `GecisKayit indeksleri tam` mesajini ara. Pool da default 100'den 300'e cikarildi, EF/Dapper command timeout 30 -> 120 sn.
+- **Arka plan işlerini kapat** (Teams, Docker, derleyiciler). NBomber ve API'ler tek makineyi paylaşıyor; dış yük sonuçları sallar.
+- Aynı senaryo için **en az 2 kez koş** ve ortalayıp yaz — ilk run "warm-up" etkisini taşır.
+- **Saat dilimleri**: LoadTests `DateTime.Now` kullanır; iki run'u birbirine yakın (aynı gün, aynı saat kuşağı) yap.
+- **CPU/RAM izleme**: Task Manager / Process Explorer ile API süreçlerini izle; mikroservis 4 süreci ayrı ayrı yer — bu da "dağıtık sistem maliyeti" anlatısı için veri.
+- NBomber raporları isim çakışmasını önlemek için timestamp alır; her run yeni klasör üretir. Karşılaştırma bittiğinde iki klasörü yanyana koy.
+- **WSAENOBUFS / "yeterli arabellek alanı yok" hatası**: NBomber HttpClient'i tek instance ve `SocketsHttpHandler` (256 keep-alive bağlantı) kullanıyor; bu hata genelde üretmez. Hala alırsan: `netsh int ipv4 show dynamicport tcp` ile ephemeral port aralığını kontrol et; gerekirse `netsh int ipv4 set dynamicport tcp start=10000 num=55000` ile genişlet (yönetici cmd).
+- **`(localhost:5000)` hatası mikroservis koşusunda**: Mikroservis Gateway 5000'de DEĞİL **5100**'dedir. `run-benchmark.ps1` artık port sağlığını kontrol edip yanlış koşuda atlar.
+- **"Yürütme Zaman Aşımı Süresi Doldu" / SqlException 258**: İndeksler eksik. `seed-data.ps1`'i çalıştır. Kontrol için Monolith.Api startup logunda `GecisKayit indeksleri tam` mesajını ara. Pool da default 100'den 300'e çıkarıldı, EF/Dapper command timeout 30 -> 120 sn.
 
-## Rapor Icerigi
+## Rapor İçeriği
 
-Her benchmark kosusunda `tests/MikroTez.LoadTests/reports/<etiket>-<timestamp>/` altinda:
+Her benchmark koşusunda `tests/MikroTez.LoadTests/reports/<etiket>-<timestamp>/` altında:
 
-| Dosya | Icerik |
+| Dosya | İçerik |
 |-------|--------|
-| `report.html` | NBomber'in standard detayli raporu — senaryo basina latency dagilimi, request grafikleri |
-| `report.txt` | Konsol formatinda ozet |
-| `*.csv` | NBomber'in ham csv ciktilari |
-| `summary.csv` | **Sade ozet** — senaryo, ok, fail, rps, p50/p75/p95/p99/min/max/mean |
-| `meta.json` | Sistem bilgisi (OS, CPU, RAM, .NET), DB bilgisi (toplam kayit, distinct personel/terminal, tarih araligi), kosu CPU/RAM ortalamalari |
-| `process-stats.csv` | API + SQL Server sureclerinin 2 saniyede bir CPU/RAM ornekleri (zaman serisi) |
+| `report.html` | NBomber'in standart detaylı raporu — senaryo başına latency dağılımı, request grafikleri |
+| `report.txt` | Konsol formatında özet |
+| `*.csv` | NBomber'in ham csv çıktıları |
+| `summary.csv` | **Sade özet** — senaryo, ok, fail, rps, p50/p75/p95/p99/min/max/mean |
+| `meta.json` | Sistem bilgisi (OS, CPU, RAM, .NET), DB bilgisi (toplam kayıt, distinct personel/terminal, tarih aralığı), koşu CPU/RAM ortalamaları |
+| `process-stats.csv` | API + SQL Server süreçlerinin 2 saniyede bir CPU/RAM örnekleri (zaman serisi) |
 
-`scripts/compare-results.ps1` iki kosunun `summary.csv` + `meta.json` dosyalarini birlestirip
-karsilastirma raporu uretir; raporda **test ortami, veri ozeti, sistem kullanimi (ort/max CPU+RAM)**
-ve performans tablolari yer alir. HTML versiyonda mikroservisin daha hizli oldugu hucreler **yesil**,
-monolitin hizli oldugu hucreler **kirmizi** boyanir.
+`scripts/compare-results.ps1` iki koşunun `summary.csv` + `meta.json` dosyalarını birleştirip
+karşılaştırma raporu üretir; raporda **test ortamı, veri özeti, sistem kullanımı (ort/max CPU+RAM)**
+ve performans tabloları yer alır. HTML versiyonda mikroservisin daha hızlı olduğu hücreler **yeşil**,
+monolitin hızlı olduğu hücreler **kırmızı** boyanır.
 
 ---
 
-## Benchmark Senaryolari
+## Benchmark Senaryoları
 
-LoadTests basladiginda DT_TEZ'e baglanip **gercek PersonelID / TerminalNo / MaxSiraNo**
-araligini okur ve senaryolarda bu degerleri rastgele secer.
+LoadTests başladığında DT_TEZ'e bağlanıp **gerçek PersonelID / TerminalNo / MaxSiraNo**
+aralığını okur ve senaryolarda bu değerleri rastgele seçer.
 
-| # | Senaryo | Hedef Endpoint | Yuk | Sure |
+| # | Senaryo | Hedef Endpoint | Yük | Süre |
 |---|---------|----------------|-----|------|
 | S1 | Point lookup | `/api/gecisler/{siraNo}` | 200 req/s | 60 sn |
 | S2 | Personel range | `/api/gecisler/personel/{id}?baslangic&bitis` | 100 req/s | 60 sn |
 | S3 | Aggregation | `/api/istatistik/gunluk?baslangic&bitis` | 30 req/s | 60 sn |
 | S4 | Mixed (%60 S1, %30 S2, %10 S3) | Karma | ramp 0->300 | 90 sn |
-| S5 | Cache stress | `/api/gecisler/son-gecis/{id}` (50 sicak personel) | 500 req/s | 60 sn |
+| S5 | Cache stress | `/api/gecisler/son-gecis/{id}` (50 sıcak personel) | 500 req/s | 60 sn |
 
-Raporlar HTML + CSV olarak `tests/MikroTez.LoadTests/reports/<etiket>-<timestamp>/` altinda birikir.
+Raporlar HTML + CSV olarak `tests/MikroTez.LoadTests/reports/<etiket>-<timestamp>/` altında birikir.
 
-## Sonuclar
+## Sonuçlar
 
 Benchmark'tan sonra doldurulacak:
 
@@ -286,9 +286,9 @@ Benchmark'tan sonra doldurulacak:
 | S4 Mixed | ... | ... | ... | ... | ... |
 | S5 Cache | ... | ... | ... | ... | ... |
 
-### Yorumlama notlari
+### Yorumlama notları
 
-- **Tek instance'ta** mikroservis mimarisi monolitden **daha yavas** gorunur: Gateway hop'u ve HTTP cache cagrisi ek latency ekler.
-- Mikroservisin avantaji **yatay olceklemede** ve **sorumluluk ayriminda** ortaya cikar — bu demo tek instance / tek makine oldugu icin o ekseni olcmez.
-- **Aggregation** senaryolarinda fark kaybolur: is DB-bound, HTTP hop'u golgeler.
-- **Cache stress** senaryosu, monolit icin in-proc `IMemoryCache`, mikroservis icin ek HTTP hop oldugundan en net farki burada verir.
+- **Tek instance'ta** mikroservis mimarisi monolitden **daha yavaş** görünür: Gateway hop'u ve HTTP cache çağrısı ek latency ekler.
+- Mikroservisin avantajı **yatay ölçeklemede** ve **sorumluluk ayrımında** ortaya çıkar — bu demo tek instance / tek makine olduğu için o ekseni ölçmez.
+- **Aggregation** senaryolarında fark kaybolur: iş DB-bound, HTTP hop'u gölgeler.
+- **Cache stress** senaryosu, monolit için in-proc `IMemoryCache`, mikroservis için ek HTTP hop olduğundan en net farkı burada verir.
