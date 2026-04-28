@@ -1,0 +1,197 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\ersin\\Desktop\\MikroTez\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6954A3BB-021E-B46D-CD1F-6D47A73B7D02}|src\\Microservices\\MikroTez.Gateway\\MikroTez.Gateway.csproj|c:\\users\\ersin\\desktop\\mikrotez\\src\\microservices\\mikrotez.gateway\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{6954A3BB-021E-B46D-CD1F-6D47A73B7D02}|src\\Microservices\\MikroTez.Gateway\\MikroTez.Gateway.csproj|solutionrelative:src\\microservices\\mikrotez.gateway\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6954A3BB-021E-B46D-CD1F-6D47A73B7D02}|src\\Microservices\\MikroTez.Gateway\\MikroTez.Gateway.csproj|c:\\users\\ersin\\desktop\\mikrotez\\src\\microservices\\mikrotez.gateway\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6954A3BB-021E-B46D-CD1F-6D47A73B7D02}|src\\Microservices\\MikroTez.Gateway\\MikroTez.Gateway.csproj|solutionrelative:src\\microservices\\mikrotez.gateway\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FAB4202A-91E5-AA82-75ED-9089E2DD2915}|src\\Microservices\\MikroTez.QueryService\\MikroTez.QueryService.csproj|c:\\users\\ersin\\desktop\\mikrotez\\src\\microservices\\mikrotez.queryservice\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{FAB4202A-91E5-AA82-75ED-9089E2DD2915}|src\\Microservices\\MikroTez.QueryService\\MikroTez.QueryService.csproj|solutionrelative:src\\microservices\\mikrotez.queryservice\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FAB4202A-91E5-AA82-75ED-9089E2DD2915}|src\\Microservices\\MikroTez.QueryService\\MikroTez.QueryService.csproj|c:\\users\\ersin\\desktop\\mikrotez\\src\\microservices\\mikrotez.queryservice\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAB4202A-91E5-AA82-75ED-9089E2DD2915}|src\\Microservices\\MikroTez.QueryService\\MikroTez.QueryService.csproj|solutionrelative:src\\microservices\\mikrotez.queryservice\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FAB4202A-91E5-AA82-75ED-9089E2DD2915}|src\\Microservices\\MikroTez.QueryService\\MikroTez.QueryService.csproj|c:\\users\\ersin\\desktop\\mikrotez\\src\\microservices\\mikrotez.queryservice\\mikrotez.queryservice.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{FAB4202A-91E5-AA82-75ED-9089E2DD2915}|src\\Microservices\\MikroTez.QueryService\\MikroTez.QueryService.csproj|solutionrelative:src\\microservices\\mikrotez.queryservice\\mikrotez.queryservice.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7FBECBF2-F57D-9BAE-03C4-086568A0CB0E}|src\\Microservices\\MikroTez.AggregationService\\MikroTez.AggregationService.csproj|c:\\users\\ersin\\desktop\\mikrotez\\src\\microservices\\mikrotez.aggregationservice\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{7FBECBF2-F57D-9BAE-03C4-086568A0CB0E}|src\\Microservices\\MikroTez.AggregationService\\MikroTez.AggregationService.csproj|solutionrelative:src\\microservices\\mikrotez.aggregationservice\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7FBECBF2-F57D-9BAE-03C4-086568A0CB0E}|src\\Microservices\\MikroTez.AggregationService\\MikroTez.AggregationService.csproj|c:\\users\\ersin\\desktop\\mikrotez\\src\\microservices\\mikrotez.aggregationservice\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7FBECBF2-F57D-9BAE-03C4-086568A0CB0E}|src\\Microservices\\MikroTez.AggregationService\\MikroTez.AggregationService.csproj|solutionrelative:src\\microservices\\mikrotez.aggregationservice\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7FBECBF2-F57D-9BAE-03C4-086568A0CB0E}|src\\Microservices\\MikroTez.AggregationService\\MikroTez.AggregationService.csproj|c:\\users\\ersin\\desktop\\mikrotez\\src\\microservices\\mikrotez.aggregationservice\\mikrotez.aggregationservice.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{7FBECBF2-F57D-9BAE-03C4-086568A0CB0E}|src\\Microservices\\MikroTez.AggregationService\\MikroTez.AggregationService.csproj|solutionrelative:src\\microservices\\mikrotez.aggregationservice\\mikrotez.aggregationservice.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A02FE1CB-3AF7-8709-C875-C08994D1226F}|src\\Monolith\\MikroTez.Monolith.Api\\MikroTez.Monolith.Api.csproj|c:\\users\\ersin\\desktop\\mikrotez\\src\\monolith\\mikrotez.monolith.api\\controllers\\gecislercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A02FE1CB-3AF7-8709-C875-C08994D1226F}|src\\Monolith\\MikroTez.Monolith.Api\\MikroTez.Monolith.Api.csproj|solutionrelative:src\\monolith\\mikrotez.monolith.api\\controllers\\gecislercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0174dea2-fdbe-4ef1-8f99-c0beae78880f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e506b91c-c606-466a-90a9-123d1d1e12b3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.Gateway\\appsettings.json",
+              "RelativeDocumentMoniker": "src\\Microservices\\MikroTez.Gateway\\appsettings.json",
+              "ToolTip": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.Gateway\\appsettings.json",
+              "RelativeToolTip": "src\\Microservices\\MikroTez.Gateway\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-27T07:07:01.615Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.Gateway\\Program.cs",
+              "RelativeDocumentMoniker": "src\\Microservices\\MikroTez.Gateway\\Program.cs",
+              "ToolTip": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.Gateway\\Program.cs",
+              "RelativeToolTip": "src\\Microservices\\MikroTez.Gateway\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T07:06:54.648Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.QueryService\\Program.cs",
+              "RelativeDocumentMoniker": "src\\Microservices\\MikroTez.QueryService\\Program.cs",
+              "ToolTip": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.QueryService\\Program.cs",
+              "RelativeToolTip": "src\\Microservices\\MikroTez.QueryService\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAABnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T07:06:43.344Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.QueryService\\appsettings.json",
+              "RelativeDocumentMoniker": "src\\Microservices\\MikroTez.QueryService\\appsettings.json",
+              "ToolTip": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.QueryService\\appsettings.json",
+              "RelativeToolTip": "src\\Microservices\\MikroTez.QueryService\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-27T07:06:31.842Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MikroTez.QueryService",
+              "DocumentMoniker": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.QueryService\\MikroTez.QueryService.csproj",
+              "RelativeDocumentMoniker": "src\\Microservices\\MikroTez.QueryService\\MikroTez.QueryService.csproj",
+              "ToolTip": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.QueryService\\MikroTez.QueryService.csproj",
+              "RelativeToolTip": "src\\Microservices\\MikroTez.QueryService\\MikroTez.QueryService.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-04-27T07:06:28.376Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.AggregationService\\appsettings.json",
+              "RelativeDocumentMoniker": "src\\Microservices\\MikroTez.AggregationService\\appsettings.json",
+              "ToolTip": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.AggregationService\\appsettings.json",
+              "RelativeToolTip": "src\\Microservices\\MikroTez.AggregationService\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-27T07:06:20.874Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.AggregationService\\Program.cs",
+              "RelativeDocumentMoniker": "src\\Microservices\\MikroTez.AggregationService\\Program.cs",
+              "ToolTip": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.AggregationService\\Program.cs",
+              "RelativeToolTip": "src\\Microservices\\MikroTez.AggregationService\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T07:06:16.78Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MikroTez.AggregationService",
+              "DocumentMoniker": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.AggregationService\\MikroTez.AggregationService.csproj",
+              "RelativeDocumentMoniker": "src\\Microservices\\MikroTez.AggregationService\\MikroTez.AggregationService.csproj",
+              "ToolTip": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Microservices\\MikroTez.AggregationService\\MikroTez.AggregationService.csproj",
+              "RelativeToolTip": "src\\Microservices\\MikroTez.AggregationService\\MikroTez.AggregationService.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAABcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-04-27T06:59:57.988Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "GecislerController.cs",
+              "DocumentMoniker": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Monolith\\MikroTez.Monolith.Api\\Controllers\\GecislerController.cs",
+              "RelativeDocumentMoniker": "src\\Monolith\\MikroTez.Monolith.Api\\Controllers\\GecislerController.cs",
+              "ToolTip": "C:\\Users\\ersin\\Desktop\\MikroTez\\src\\Monolith\\MikroTez.Monolith.Api\\Controllers\\GecislerController.cs",
+              "RelativeToolTip": "src\\Monolith\\MikroTez.Monolith.Api\\Controllers\\GecislerController.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAA5wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-27T06:59:52.303Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

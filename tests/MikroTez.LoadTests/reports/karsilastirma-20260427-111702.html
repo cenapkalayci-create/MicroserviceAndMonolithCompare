@@ -1,0 +1,110 @@
+﻿<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>MikroTez - Monolith vs Microservices</title>
+  <style>
+    body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 24px; color: #222; }
+    h1 { margin-bottom: 4px; }
+    h2 { margin-top: 28px; font-size: 17px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+    .meta { color: #666; font-size: 13px; margin-bottom: 24px; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 24px; font-size: 13px; }
+    th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+    th { background: #f5f5f5; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    td.good { color: #1a7f37; font-weight: 600; }
+    td.bad  { color: #cf222e; font-weight: 600; }
+    .legend { font-size: 12px; color: #555; margin-top: 8px; }
+    code { background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <h1>MikroTez - Monolith vs Microservices</h1>
+  <div class="meta">
+    <div>Tarih: 2026-04-27 11:17:02</div>
+    <div>Monolith: <code>C:/Users/ersin/Desktop/MikroTez/tests/MikroTez.LoadTests/reports/monolith-light-20260427-111139</code></div>
+    <div>Microservices: <code>C:/Users/ersin/Desktop/MikroTez/tests/MikroTez.LoadTests/reports/microservices-light-20260427-111444</code></div>
+  </div>
+
+  <h2>Test Ortami</h2>
+  <table>
+    <tr><th>Makine</th><td>ERSIN</td>
+        <th>OS</th><td>Microsoft Windows NT 10.0.26200.0</td></tr>
+    <tr><th>CPU cekirdek</th><td>14</td>
+        <th>Toplam RAM</th><td>32212 MB</td></tr>
+    <tr><th>.NET surumu</th><td>10.0.3</td>
+        <th>64-bit</th><td>True</td></tr>
+  </table>
+
+  <h2>Veri Ozeti - DT_TEZ.GecisKayit</h2>
+  <table>
+    <tr><th>Toplam kayit</th><td class="num">5.372.185</td>
+        <th>Distinct PersonelID</th><td class="num">3.950</td></tr>
+    <tr><th>Distinct TerminalNo</th><td class="num">126</td>
+        <th>MaxSiraNo</th><td class="num">5.463.472</td></tr>
+    <tr><th>Tarih araligi</th><td colspan="3">2000-01-01 00:00:00 ... 2061-11-24 00:00:00</td></tr>
+  </table>
+
+  <h2>Sistem Kullanimi (kosu boyunca)</h2>
+  <table>
+    <thead>
+      <tr><th>Mimari</th><th>Test suresi</th><th>Ort CPU</th><th>Max CPU</th><th>Ort RAM</th><th>Max RAM</th><th>Izlenen surecler</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Monolith</td>
+          <td class="num">78 sn</td>
+          <td class="num">%1.1</td>
+          <td class="num">%2.3</td>
+          <td class="num">149 MB</td>
+          <td class="num">154 MB</td>
+          <td>MikroTez.Monolith.Api#26344, sqlservr#18524</td></tr>
+      <tr><td>Microservices</td>
+          <td class="num">79 sn</td>
+          <td class="num">%0.8</td>
+          <td class="num">%8.1</td>
+          <td class="num">95 MB</td>
+          <td class="num">143 MB</td>
+          <td>MikroTez.Gateway#30712, MikroTez.QueryService#29160, MikroTez.AggregationService#32268, MikroTez.CacheService#30220, sqlservr#18524</td></tr>
+    </tbody>
+  </table>
+  <div class="legend">CPU yuzdeleri tum cekirdekler uzerinden (toplam mantiksal cekirdek = 100%). RAM = ilgili sureclerin WorkingSet64 toplami. Detayli zaman serisi: <code>process-stats.csv</code></div>
+
+  <h2>Performans Karsilastirmasi</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th rowspan="2">Senaryo</th>
+        <th colspan="3">P50 (ms)</th>
+        <th colspan="3">P95 (ms)</th>
+        <th colspan="3">P99 (ms)</th>
+        <th colspan="3">RPS</th>
+        <th colspan="2">OK</th>
+        <th colspan="2">Fail</th>
+      </tr>
+      <tr>
+        <th>Mono</th><th>Micro</th><th>Fark</th>
+        <th>Mono</th><th>Micro</th><th>Fark</th>
+        <th>Mono</th><th>Micro</th><th>Fark</th>
+        <th>Mono</th><th>Micro</th><th>Fark</th>
+        <th>Mono</th><th>Micro</th>
+        <th>Mono</th><th>Micro</th>
+      </tr>
+    </thead>
+    <tbody>
+<tr><td>S1 Point lookup</td><td class="num">1,85</td><td class="num">1,68</td><td class="num good">-0,17 ms (-9,2%)</td><td class="num">6,18</td><td class="num">9,61</td><td class="num bad">+3,43 ms (+55,5%)</td><td class="num">9,26</td><td class="num">292,35</td><td class="num bad">+283,09 ms (+3057,1%)</td><td class="num">49,27</td><td class="num">49,07</td><td class="num bad">-0,20 ms (-0,4%)</td><td class='num'>2217</td><td class='num'>2208</td><td class='num'>33</td><td class='num'>42</td></tr>
+<tr><td>S2 Range query</td><td class="num">10,95</td><td class="num">9,83</td><td class="num good">-1,12 ms (-10,2%)</td><td class="num">24,05</td><td class="num">41,06</td><td class="num bad">+17,01 ms (+70,7%)</td><td class="num">32,46</td><td class="num">308,74</td><td class="num bad">+276,28 ms (+851,1%)</td><td class="num">20,00</td><td class="num">20,00</td><td class="num good">+0,00 ms (+0,0%)</td><td class='num'>900</td><td class='num'>900</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>S3 Aggregation</td><td class="num">165,63</td><td class="num">157,57</td><td class="num good">-8,06 ms (-4,9%)</td><td class="num">300,03</td><td class="num">340,22</td><td class="num bad">+40,19 ms (+13,4%)</td><td class="num">334,59</td><td class="num">851,46</td><td class="num bad">+516,87 ms (+154,5%)</td><td class="num">10,00</td><td class="num">10,00</td><td class="num good">+0,00 ms (+0,0%)</td><td class='num'>450</td><td class='num'>450</td><td class='num'>0</td><td class='num'>0</td></tr>
+<tr><td>S4 Mixed</td><td class="num">3,88</td><td class="num">2,60</td><td class="num good">-1,28 ms (-33,0%)</td><td class="num">37,34</td><td class="num">35,78</td><td class="num good">-1,56 ms (-4,2%)</td><td class="num">62,82</td><td class="num">61,60</td><td class="num good">-1,22 ms (-1,9%)</td><td class="num">78,55</td><td class="num">78,52</td><td class="num bad">-0,03 ms (0,0%)</td><td class='num'>5891</td><td class='num'>5889</td><td class='num'>59</td><td class='num'>61</td></tr>
+<tr><td>S5 Cache stress</td><td class="num">0,64</td><td class="num">1,26</td><td class="num bad">+0,62 ms (+96,9%)</td><td class="num">1,96</td><td class="num">2,72</td><td class="num bad">+0,76 ms (+38,8%)</td><td class="num">3,90</td><td class="num">289,54</td><td class="num bad">+285,64 ms (+7324,1%)</td><td class="num">100,00</td><td class="num">100,00</td><td class="num good">+0,00 ms (+0,0%)</td><td class='num'>4500</td><td class='num'>4500</td><td class='num'>0</td><td class='num'>0</td></tr>
+
+    </tbody>
+  </table>
+
+  <div class="legend">
+    <strong>Yesil</strong> = mikroservisin daha iyi oldugu metrik (latency'de daha dusuk, RPS'de daha yuksek).
+    <strong>Kirmizi</strong> = monolitin daha iyi oldugu metrik. Tipik beklenti: latency'de monolit kazanir (HTTP hop maliyeti),
+    RPS'de yakindir, S5'te (Cache stress) fark belirgindir.
+  </div>
+</body>
+</html>

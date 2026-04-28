@@ -1,0 +1,58 @@
+{
+  "etiket": "microservices",
+  "baseUrl": "http://localhost:5100",
+  "basladi": "2026-04-27T10:50:29.0525795\u002B03:00",
+  "bitti": "2026-04-27T10:52:14.0842649\u002B03:00",
+  "sureSn": 105.0316854,
+  "db": {
+    "toplamKayit": 5372185,
+    "distinctPersonel": 3950,
+    "distinctTerminal": 126,
+    "minTarih": "2000-01-01 00:00:00",
+    "maxTarih": "2061-11-24 00:00:00",
+    "maxSiraNo": 5463472
+  },
+  "sistem": {
+    "os": "Microsoft Windows NT 10.0.26200.0",
+    "machineName": "ERSIN",
+    "cpuCount": 14,
+    "is64Bit": true,
+    "dotnetVersion": "10.0.3",
+    "toplamRamMb": 32212
+  },
+  "izlenenSurecler": [
+    {
+      "ProcessName": "MikroTez.Gateway",
+      "pid": 31168
+    },
+    {
+      "ProcessName": "MikroTez.QueryService",
+      "pid": 25868
+    },
+    {
+      "ProcessName": "MikroTez.AggregationService",
+      "pid": 17360
+    },
+    {
+      "ProcessName": "MikroTez.CacheService",
+      "pid": 30852
+    },
+    {
+      "ProcessName": "sqlservr",
+      "pid": 18524
+    }
+  ],
+  "kullanim": {
+    "ortalamaCpuYuzde": 1.61,
+    "maxCpuYuzde": 10.88,
+    "ortalamaRamMb": 122.3,
+    "maxRamMb": 181.1
+  },
+  "yuk": {
+    "s1_rate": 200,
+    "s2_rate": 100,
+    "s3_rate": 30,
+    "s4_peak": 300,
+    "s5_rate": 500
+  }
+}

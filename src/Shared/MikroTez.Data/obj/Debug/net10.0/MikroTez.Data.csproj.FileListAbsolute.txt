@@ -1,0 +1,14 @@
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\bin\Debug\net10.0\MikroTez.Data.deps.json
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\bin\Debug\net10.0\MikroTez.Data.runtimeconfig.json
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\bin\Debug\net10.0\MikroTez.Data.dll
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\bin\Debug\net10.0\MikroTez.Data.pdb
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\obj\Debug\net10.0\MikroTez.Data.csproj.AssemblyReference.cache
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\obj\Debug\net10.0\MikroTez.Data.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\obj\Debug\net10.0\MikroTez.Data.AssemblyInfoInputs.cache
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\obj\Debug\net10.0\MikroTez.Data.AssemblyInfo.cs
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\obj\Debug\net10.0\MikroTez.Data.csproj.CoreCompileInputs.cache
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\obj\Debug\net10.0\MikroTez.Data.dll
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\obj\Debug\net10.0\refint\MikroTez.Data.dll
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\obj\Debug\net10.0\MikroTez.Data.pdb
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\obj\Debug\net10.0\MikroTez.Data.genruntimeconfig.cache
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Data\obj\Debug\net10.0\ref\MikroTez.Data.dll

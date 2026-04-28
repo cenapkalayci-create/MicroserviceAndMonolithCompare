@@ -1,0 +1,22 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Microservices/">
+    <Project Path="src/Microservices/MikroTez.AggregationService/MikroTez.AggregationService.csproj" />
+    <Project Path="src/Microservices/MikroTez.CacheService/MikroTez.CacheService.csproj" />
+    <Project Path="src/Microservices/MikroTez.Gateway/MikroTez.Gateway.csproj" />
+    <Project Path="src/Microservices/MikroTez.QueryService/MikroTez.QueryService.csproj" />
+  </Folder>
+  <Folder Name="/src/Monolith/">
+    <Project Path="src/Monolith/MikroTez.Monolith.Api/MikroTez.Monolith.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/MikroTez.Contracts/MikroTez.Contracts.csproj" />
+    <Project Path="src/Shared/MikroTez.Data/MikroTez.Data.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MikroTez.LoadTests/MikroTez.LoadTests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/MikroTez.DataSeeder/MikroTez.DataSeeder.csproj" />
+  </Folder>
+</Solution>

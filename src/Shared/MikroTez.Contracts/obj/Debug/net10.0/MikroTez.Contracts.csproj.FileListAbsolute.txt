@@ -1,0 +1,11 @@
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Contracts\bin\Debug\net10.0\MikroTez.Contracts.deps.json
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Contracts\bin\Debug\net10.0\MikroTez.Contracts.dll
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Contracts\bin\Debug\net10.0\MikroTez.Contracts.pdb
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Contracts\obj\Debug\net10.0\MikroTez.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Contracts\obj\Debug\net10.0\MikroTez.Contracts.AssemblyInfoInputs.cache
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Contracts\obj\Debug\net10.0\MikroTez.Contracts.AssemblyInfo.cs
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Contracts\obj\Debug\net10.0\MikroTez.Contracts.csproj.CoreCompileInputs.cache
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Contracts\obj\Debug\net10.0\MikroTez.Contracts.dll
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Contracts\obj\Debug\net10.0\refint\MikroTez.Contracts.dll
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Contracts\obj\Debug\net10.0\MikroTez.Contracts.pdb
+C:\Users\ersin\Desktop\MikroTez\src\Shared\MikroTez.Contracts\obj\Debug\net10.0\ref\MikroTez.Contracts.dll
